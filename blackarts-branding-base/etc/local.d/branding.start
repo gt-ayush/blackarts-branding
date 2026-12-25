@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# Uncomment next line to get a rich TTY prompt, edit to your liking
+fastfetch --pipe false --structure OS:Host:Kernel:Uptime:Packages:Shell:Display:DE:WM:WMTheme:Theme:Icons:Font:Cursor:Terminal:TerminalFont:CPU:GPU:Memory:Swap:Disk:LocalIp:Battery:PowerAdapter:Locale >| /etc/issue
+
+# Give login info in live environment
+live='/etc/issue.live'
+[ -f $live ] && cat $live >> /etc/issue
+rm -f $live
+sed -i '/live/d' $0 2>/dev/null
+
+# Override the default XFCE wallpaper
+xfcebg=/usr/share/backgrounds/xfce/xfce-stripes.png
+artixbg=/usr/share/backgrounds/artworks_dark_spiral.jpg
+[[ -f $xfcebg ]] && { mv -f $xfcebg $xfcebg-default.png; ln -sf $artixbg $xfcebg; }
+sed -i '/xfce/Id;/artixbg/d' $0 2>/dev/null
+
+buildinfo='/etc/buildinfo'
+[[ -f $buildinfo ]] && {
+    cat $buildinfo | tee -a /usr/lib/os-release >/dev/null
+    sed -i ';' /etc/os-release	# replace symlink with linked file or buildinfo lost forever
+    versionid=$(grep -m1 VERSION_ID $buildinfo | sed 's/VERSION_ID=//')
+    variant=$(grep -m1 VARIANT $buildinfo | sed 's/VARIANT=//')
+    echo "DISTRIB_CODENAME=${variant}-${versionid}" >>/etc/lsb-release && cp /etc/lsb-release /etc/lsb-release-full
+    rm -f $buildinfo
+}	# end buildinfo marking (for sed)
+sed -i '/buildinfo/d;/release/d' $0 2>/dev/null
