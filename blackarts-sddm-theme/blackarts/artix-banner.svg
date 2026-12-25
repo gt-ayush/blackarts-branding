@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 450 220"
+     role="img"
+     aria-labelledby="blackarts-logo-title blackarts-logo-desc">
+  <title id="blackarts-logo-title">Blackarts Logo — Horizontal ColorFull</title>
+  <desc id="blackarts-logo-desc">Blackarts primary lockup: signet on the left, blackarts wordmark on the right, baseline-aligned to the bottom edge of the outer ring</desc>
+
+  <defs>
+    <!-- Core gradient: Highlight #67C3DF to Base #10A0CC -->
+    <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67C3DF"/>
+      <stop offset="100%" stop-color="#10A0CC"/>
+    </linearGradient>
+    <!-- Inner ring gradient: Shadow #0E90B8 to #0B6F8E -->
+    <linearGradient id="innerRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E90B8"/>
+      <stop offset="100%" stop-color="#0B6F8E"/>
+    </linearGradient>
+  </defs>
+
+  <g id="signet" transform="translate(20, 10)">
+    <!-- Central Core: solid filled circle, r=32, gradient fill -->
+    <circle id="central-core"
+            cx="100" cy="100" r="32"
+            fill="url(#coreGradient)"/>
+    <!-- Inner Concentric Ring: centerline r=52, stroke-width=16 -->
+    <circle id="inner-ring"
+            cx="100" cy="100" r="52"
+            fill="none"
+            stroke="url(#innerRingGradient)"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+    <!-- Outer Concentric Ring: centerline r=80, stroke-width=16 -->
+    <circle id="outer-ring"
+            cx="100" cy="100" r="80"
+            fill="none"
+            stroke="#10A0CC"
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wordmark: lowercase "blackarts", baseline aligned to bottom of outer ring (y=198), 25px tracking gap from signet -->
+  <text id="wordmark"
+        x="233" y="198"
+        font-family="Bai Jamjuree, sans-serif"
+        font-size="44"
+        font-weight="Medium"
+        fill="#10A0CC">blackarts</text>
+</svg>
