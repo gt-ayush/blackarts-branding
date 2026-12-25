@@ -1,0 +1,18 @@
+[Desktop Entry]
+Comment=Blackarts Tube Splashscreen
+
+Encoding=UTF-8
+Keywords=Desktop;Workspace;Appearance;Look and Feel;Logout;Lock;Suspend;Shutdown;Hibernate;
+Name=BlackartsTube
+
+Type=Service
+
+X-KDE-ServiceTypes=Plasma/LookAndFeel
+X-KDE-ParentApp=
+X-KDE-PluginInfo-Author=Ayush Kumar Gupta
+X-KDE-PluginInfo-Category=
+X-KDE-PluginInfo-Email=gt-ayush@outlook.com, guptaayush12347@gmail.com
+X-KDE-PluginInfo-License=GPLv2+
+X-KDE-PluginInfo-Name=BlackartsTube
+X-KDE-PluginInfo-Version=1.1
+X-Plasma-MainScript=defaults
