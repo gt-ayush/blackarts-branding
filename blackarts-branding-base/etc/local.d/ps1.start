@@ -1,0 +1,5 @@
+#!/bin/sh
+
+sed -i 's/^PS1/#PS1/' /etc/skel/.bashrc /etc/bash/bashrc
+
+chmod -x $0
