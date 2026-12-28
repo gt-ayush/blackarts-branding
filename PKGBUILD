@@ -1,6 +1,6 @@
 # Maintainer: Ayush Kumar Gupta <gt-ayush@outlook.com>
 pkgname=blackarts-branding
-pkgver=$(date +"%Y%m%d")
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Blackarts branding collection"
 arch=('any')
@@ -11,5 +11,5 @@ sha256sums=()
 
 package() {
     install -dm755 "${pkgdir}/etc"
-    cp -r "$startdir/blackarts-branding-base/etc"/* "${pkgdir}/etc/"
+    cp -a "$startdir/blackarts-branding-base/etc/." "${pkgdir}/etc/"
 }
