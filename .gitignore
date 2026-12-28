@@ -1,0 +1,18 @@
+# makepkg / pacman build artifacts
+*.pkg.tar
+*.pkg.tar.*
+*.sig
+pkg/
+src/
+.srcinfo*
+
+# editor / OS junk
+*~
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+
+# logs
+*.log
