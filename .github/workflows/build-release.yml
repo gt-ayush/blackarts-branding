@@ -3,13 +3,13 @@ name: Build & Release Package
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     container:
       image: archlinux:base
@@ -19,11 +19,33 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check if push introduced changes
+        id: changes
+        run: |
+          set -euo pipefail
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+          ZERO_SHA="0000000000000000000000000000000000000000"
+
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "$ZERO_SHA" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if git diff --quiet "$BEFORE" "$AFTER" -- .; then
+            echo "No changes between $BEFORE and $AFTER; skipping build."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install build dependencies
+        if: steps.changes.outputs.changed == 'true'
         run: |
           pacman -Syu --noconfirm --needed base-devel git github-cli
 
       - name: Prepare non-root builder user
+        if: steps.changes.outputs.changed == 'true'
         run: |
           useradd -m -G wheel builder
           echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
@@ -32,12 +54,14 @@ jobs:
           chown -R builder:builder "$GITHUB_WORKSPACE"
 
       - name: Build package with makepkg
+        if: steps.changes.outputs.changed == 'true'
         run: |
           mkdir -p /tmp/pkgout
           chown builder:builder /tmp/pkgout
           su -s /bin/bash builder -c "cd '$GITHUB_WORKSPACE' && HOME=/home/builder PKGDEST=/tmp/pkgout makepkg -s --noconfirm --noprogressbar"
 
       - name: Create / update GitHub release and upload package(s)
+        if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
